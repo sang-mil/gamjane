@@ -1,27 +1,40 @@
 <div align="center">
 
+<img src="docs/art/hero-en.png" width="100%" alt="Calls end. Potatoes stay. Two box potatoes talk with a flower between them; below ground lie dated potatoes from past calls">
+
 # Gamjane (감자네)
 
-**Calls end. Potatoes stay.**
+**A desktop pet that grows from the time you spend talking with friends**
 
-A Windows desktop pet that grows from the time you spend talking with friends
+<a href="https://github.com/sang-mil/gamjane/releases"><img src="docs/art/download-en.png" width="280" alt="Download for Windows"></a>
 
-[Download](https://github.com/sang-mil/gamjane/releases) · [한국어](README.md) · [Changelog](CHANGELOG.md)
-
-<img src="docs/demo.gif" width="720" alt="A friend's potato visits, sends a mood, pokes your box, a plant grows between you during a call, and a small potato stays when you hang up">
+[한국어](README.md) · [Get started](#get-started) · [Privacy](#privacy) · [Changelog](CHANGELOG.md)
 
 </div>
 
-When a call ends, nothing is left. In Gamjane a plant grows between two box potatoes while you talk back and forth, and hanging up digs out one potato. Long talks make big ones, shared laughter makes one with a flower, and quiet company makes a sleepy one. Both of you keep the same potato.
+When a call ends, nothing is left. In Gamjane something grows between two box potatoes while you talk, and hanging up digs out **one potato**. Both of you keep the same one.
 
 *Gamja* is Korean for potato. *Gamjane* means "the potato's place", and is also how a potato would say "oh, a potato."
 
-## What it does
+<div align="center"><img src="docs/demo.gif" width="720" alt="A friend's potato visits, sends a mood, pokes your box, a plant grows during a call, and a small potato stays"></div>
 
-- **Conversation grows.** Taking turns grows the plant faster than a monologue. Each potato keeps who, when, how long, and how many shared laughs.
-- **No streaks.** Nothing dies or shrinks when you are away.
-- **Moods instead of words.** A flower for happy, a wilted sprout for tired, a closed lid for do not disturb. Poke a friend's box and their potato jumps on their desktop.
-- **Keep your call app.** Already on Discord? Send mouth movement only, or call inside the app.
+## Talk and it grows
+
+<img src="docs/art/grow-en.png" width="100%" alt="Planted, sprout, leaves, big leaves, bloom. A lively talk blooms in about 12 minutes">
+
+A monologue barely waters it. **Taking turns** does. Already on Discord? Send mouth movement only, or call inside the app.
+
+## Hang up and it stays
+
+<img src="docs/art/kinds-en.png" width="100%" alt="Full of laughs, chatterbox, quiet one, easygoing">
+
+Each potato keeps who, when, how long, and how many shared laughs. **Nothing dies or shrinks** when you are away.
+
+## No words needed
+
+<img src="docs/art/mood-en.png" width="100%" alt="Happy blooms, tired wilts, do not disturb closes the lid, sulk turns around, surprise jumps, poke bumps a friend's box">
+
+Pick a mood and your potato acts it out on your friend's desktop. Bored? Go poke their box.
 
 ## Get started
 
