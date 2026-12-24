@@ -6,7 +6,7 @@
 
 A Windows desktop pet that grows from the time you spend talking with friends
 
-[Download](https://github.com/sang-mil/gamjane/releases/latest) · [한국어](README.md) · [Changelog](CHANGELOG.md)
+[Download](https://github.com/sang-mil/gamjane/releases) · [한국어](README.md) · [Changelog](CHANGELOG.md)
 
 <img src="docs/demo.gif" width="720" alt="A friend's potato visits, sends a mood, pokes your box, a plant grows between you during a call, and a small potato stays when you hang up">
 
@@ -25,12 +25,12 @@ When a call ends, nothing is left. In Gamjane a plant grows between two box pota
 
 ## Get started
 
-1. Download the file starting with `Gamjane-Setup` from the [latest release](https://github.com/sang-mil/gamjane/releases/latest). Windows 10 or later, 64-bit.
+1. Download the file starting with `Gamjane-Setup` from the [releases page](https://github.com/sang-mil/gamjane/releases). Windows 10 or later, 64-bit.
 2. Right-click the potato and choose **Open Gamjane**.
 3. Create a room and send the code to a friend (up to 6 people).
 4. Press **Start call**.
 
-The app is not code-signed, so Windows may show a warning. Each release includes `SHA256SUMS.txt`.
+This is a pre-release. The app is not code-signed, so Windows may show a warning. Each release includes `SHA256SUMS.txt`.
 
 ## Privacy
 

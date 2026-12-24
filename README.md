@@ -6,7 +6,7 @@
 
 친구와 떠든 시간이 바탕화면에서 자라는 윈도우 데스크톱 펫
 
-[내려받기](https://github.com/sang-mil/gamjane/releases/latest) · [English](README.en.md) · [바뀐 점](CHANGELOG.md)
+[내려받기](https://github.com/sang-mil/gamjane/releases) · [English](README.en.md) · [바뀐 점](CHANGELOG.md)
 
 <img src="docs/demo.gif" width="720" alt="친구 감자가 놀러 와 감정을 보내고, 박스를 툭 치고, 통화하는 동안 둘 사이에 식물이 자란 뒤, 끊으면 작은 감자 한 알이 남는 모습">
 
@@ -34,11 +34,13 @@
 
 ## 시작하기
 
-1. [최신 버전](https://github.com/sang-mil/gamjane/releases/latest)에서 `Gamjane-Setup`으로 시작하는 파일을 받아 설치합니다. 윈도우 10 이상, 64비트용입니다.
+1. [릴리스](https://github.com/sang-mil/gamjane/releases)에서 `Gamjane-Setup`으로 시작하는 파일을 받아 설치합니다. 윈도우 10 이상, 64비트용입니다.
 2. 감자를 오른쪽 클릭하고 **감자네 열기**를 누릅니다.
 3. **새 방 만들기**를 누르고 코드를 친구에게 보냅니다. 최대 6명까지 들어옵니다.
 4. **통화 시작**을 누르면 뭔가 심깁니다.
 
+> 아직 시험판(pre-release)입니다. 이상한 점은 [이슈](https://github.com/sang-mil/gamjane/issues)로 알려 주세요.
+>
 > 코드 서명을 하지 않은 앱이라 윈도우가 경고를 띄울 수 있습니다. 이 저장소의 릴리스에서 받은 파일이 맞다면 **추가 정보 → 실행**을 누르세요. 릴리스에 `SHA256SUMS.txt`가 함께 있습니다.
 
 | 단축키 | 감정 | 단축키 | 감정 |
