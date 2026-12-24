@@ -1,0 +1,29 @@
+{
+  "name": "gamjane",
+  "productName": "Gamjane",
+  "version": "0.2.0",
+  "description": "통화는 끝나도 감자는 남네. A desktop pet that grows when you talk with friends.",
+  "author": "sang-mil",
+  "homepage": "https://github.com/sang-mil/gamjane",
+  "repository": { "type": "git", "url": "git+https://github.com/sang-mil/gamjane.git" },
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "net": "esbuild src/overlay/net.src.mjs --bundle --format=iife --global-name=Net --target=chrome140 --outfile=src/overlay/net.js",
+    "start": "npm run net && electron .",
+    "test": "node --test test/*.test.js",
+    "e2e": "npm run net && node test/e2e.mjs",
+    "dist": "npm run net && electron-builder --win --publish never"
+  },
+  "dependencies": {},
+  "devDependencies": { "electron": "45.8.2", "electron-builder": "^26.0.0", "esbuild": "^0.25.0", "playwright-core": "^1.60.0", "trystero": "0.27.0", "ws": "^8.18.0" },
+  "build": {
+    "appId": "io.github.sang-mil.gamjane",
+    "files": ["src/**/*", "!src/overlay/net.src.mjs", "assets/**/*", "LICENSE", "THIRD_PARTY.md"],
+    "electronLanguages": ["ko", "en-US"],
+    "win": { "icon": "assets/icon.ico", "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "zip", "arch": ["x64"] }] },
+    "nsis": { "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true, "artifactName": "Gamjane-Setup-${version}.${ext}" },
+    "artifactName": "Gamjane-${version}-${os}.${ext}"
+  }
+}

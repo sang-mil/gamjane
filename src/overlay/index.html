@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><title>감자</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; media-src blob: mediastream:; connect-src wss: ws://127.0.0.1:*">
+<style>
+@font-face{font-family:Jua;src:url(../../assets/font/Jua-Regular.ttf)}
+html,body{margin:0;height:100%;overflow:hidden;background:transparent;font:15px/1.25 Jua,"Malgun Gothic",sans-serif;color:#2B211C;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#panel{position:fixed;width:288px;background:#FFFDF8;border:3px solid #2B211C;border-radius:14px;padding:10px;box-sizing:border-box;display:grid;gap:8px}
+#panel[hidden],[hidden]{display:none}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+button{font:inherit;color:inherit;border:2px solid #2B211C;border-radius:9px;background:#FFFDF8;padding:8px 2px;cursor:pointer}
+button:hover{background:#FFC93C}button small{display:block;font-size:11px;opacity:.65}#call{background:#8FD3C8}#call:hover{background:#FFC93C}#row{grid-template-columns:repeat(2,1fr)}#call{grid-column:1/-1}
+</style></head><body><canvas id="c"></canvas>
+<div id="panel" hidden><div id="moods" class="g"></div><div id="row" class="g"><button id="call"></button><button id="house"></button><button id="quit"></button></div></div>
+<script src="../shared/words.js"></script><script src="../shared/garden.js"></script><script src="../shared/ear.js"></script><script src="../shared/potato.js"></script><script src="net.js"></script><script src="app.js"></script></body></html>

@@ -1,0 +1,17 @@
+const test = require('node:test'), assert = require('node:assert'), Garden = require('../src/shared/garden.js'), Words = require('../src/shared/words.js'), makeEar = require('../src/shared/ear.js');
+const talk = (p, min, who, hot = false) => { for (let s = 0; s < min * 60; s++) Garden.step(p, who(s).map(v => ({ hot, ...v })), 1); return p; };
+const AB = (a, b) => [{ id: 'a', voice: a }, { id: 'b', voice: b }], swap = s => AB(s % 8 < 4, s % 8 >= 4), solo = () => AB(true, false), hush = () => AB(false, false);
+const fresh = () => Garden.create('g-test-1', Date.now());
+
+test('혼자서는 아무것도 자라지 않는다', () => { const p = fresh(); for (let i = 0; i < 600; i++) Garden.step(p, [{ id: 'a', voice: true }], 1); assert.equal(p.talk, 0); assert.equal(Garden.harvest(p), null); });
+test('주고받는 대화가 혼자 떠드는 것보다 잘 자란다', () => { assert.ok(Garden.grow(talk(fresh(), 10, swap)) > Garden.grow(talk(fresh(), 10, solo)) * 2.5); });
+test('3분 주고받으면 작은 감자 한 알, 30초는 감자가 안 된다', () => { assert.equal(Garden.harvest(talk(fresh(), 3, swap), { names: ['지현'] }).size, 1); assert.equal(Garden.harvest(talk(fresh(), .5, swap)), null); });
+test('오래 이야기할수록 단계와 크기가 커진다', () => { const a = talk(fresh(), 5, swap), b = talk(fresh(), 40, swap); assert.ok(Garden.stage(b) > Garden.stage(a)); assert.equal(Garden.harvest(b).size, 3); });
+test('함께 크게 소리 내면 웃음, 한 명만 크면 아니다', () => { const p = fresh(); let n = 0; for (let i = 0; i < 20; i++) if (Garden.step(p, [{ id: 'a', voice: true, hot: true }, { id: 'b', voice: true, hot: true }], .1) === 'laugh') n++; assert.equal(n, 1); const q = fresh(); for (let i = 0; i < 40; i++) Garden.step(q, [{ id: 'a', voice: true, hot: true }, { id: 'b', voice: true, hot: false }], .1); assert.equal(q.laughs, 0); });
+test('말없이 같이 있어도 조금은 자라고, 조용한 감자가 된다', () => { const p = talk(talk(fresh(), 2, swap), 20, hush); assert.equal(Garden.harvest(p).kind, 'sleepy'); });
+test('45분이 차면 캘 때가 된다', () => { assert.ok(!Garden.full(talk(fresh(), 44, swap))); assert.ok(Garden.full(talk(fresh(), 45, swap))); });
+test('같은 상태를 받으면 같은 감자를 캔다', () => { const p = talk(fresh(), 9, swap), q = Garden.accept(JSON.parse(JSON.stringify(p))); assert.deepEqual(Garden.harvest(q, { names: ['a'] }), Garden.harvest(p, { names: ['a'] })); });
+test('친구가 보낸 이상한 값은 버리거나 줄인다', () => { for (const x of [null, 1, {}, { id: '<b>', at: Date.now() }, { id: 'g-aaaaaa', at: NaN }, { id: 'g-aaaaaa', at: 0 }]) assert.equal(Garden.accept(x), null); const p = Garden.accept({ id: 'g-aaaaaa', at: Date.now(), talk: 1e12, water: 1e12, quiet: -5, turns: 1e9, laughs: 'x' }); assert.ok(p.talk <= Garden.CAP * 1.1 && p.quiet === 0 && p.turns === 3000 && p.laughs === 0); });
+test('이름에서 제어 문자를 지우고 자른다', () => { assert.equal(Garden.text('감\u202e자\n이름이아주길어요', 8), '감자이름이아주길'); assert.equal(Garden.text(5, 8), ''); });
+test('두 언어의 말이 빠짐없이 짝이 맞는다', () => { for (const k in Words.SAY.ko) assert.equal(Words.SAY.ko[k].length, Words.SAY.en[k]?.length, k); assert.deepEqual(Object.keys(Words.UI.ko), Object.keys(Words.UI.en)); for (const l of Object.values(Words.SAY.ko).flat()) assert.match(l, /네\.$|네\?$/); });
+test('잡음에는 입을 열지 않고 말소리에는 연다', () => { const e = makeEar(); let open = 0; for (let i = 0; i < 300; i++) open += e.step(-55 + Math.sin(i) * 2, i / 30).open; assert.equal(open, 0); let said = 0; for (let i = 300; i < 390; i++) { const r = e.step(i % 6 < 4 ? -18 : -40, i / 30); said += r.open > 0; assert.ok(i < 302 || r.voice); } assert.ok(said > 40); });

@@ -1,0 +1,30 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>감자네</title><meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'">
+<style>
+@font-face{font-family:Jua;src:url(../../assets/font/Jua-Regular.ttf)}
+:root{--ink:#2B211C;--mint:#8FD3C8;--sun:#FFC93C}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#FFFDF8;color:var(--ink);font:15px/1.5 "Malgun Gothic","Segoe UI",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400;margin:0;line-height:1.15}h1{font-size:34px}h2{font-size:22px}p{margin:0}
+header{background:var(--mint);border-bottom:3px solid var(--ink);padding:18px 18px 0}#hero{display:block;width:100%;height:120px}
+main{display:grid;gap:26px;padding:20px 18px 40px}section{display:grid;gap:10px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,input,select{font:inherit;color:inherit;min-height:42px;border:2px solid var(--ink);border-radius:10px;background:#FFF;padding:6px 14px}button{cursor:pointer;font-weight:700}button:hover{background:#F6E9C9}.main{background:var(--sun)}.main:hover{background:#FFD764}
+input[type=color]{width:50px;padding:3px}input[type=range]{padding:0;border:0;min-height:30px;accent-color:var(--ink);width:100%}input[type=text]{flex:1 1 120px}:focus-visible{outline:3px solid #2F7DE1;outline-offset:2px}
+label{font-weight:700;font-size:14px}.note{font-size:13.5px;color:#6A5B51}.warn{color:#B3261E;font-weight:700;font-size:14px}
+#code{font:700 26px/1 Consolas,monospace;letter-spacing:.04em;border:2px dashed var(--ink);border-radius:10px;padding:12px 14px;user-select:all}
+.who{display:inline-flex;gap:6px;align-items:center;border:2px solid var(--ink);border-radius:8px;padding:3px 10px;font-weight:700}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}fieldset label{display:flex;gap:8px;align-items:start;font-weight:400;font-size:15px}fieldset input{min-height:0;margin-top:5px;accent-color:var(--ink)}
+#bag{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;list-style:none;margin:0;padding:0}#bag li{background:#F6EFE2;border-radius:12px;padding:8px 6px 10px;text-align:center;font-size:13px;line-height:1.35}#bag canvas{width:100%;height:84px;display:block}#bag b{display:block;font-size:14px}
+</style></head><body>
+<header><h1 data-t="title"></h1><p data-t="slogan"></p><canvas id="hero" role="img"></canvas></header>
+<main>
+  <section><h2 data-t="room"></h2>
+    <div class="row"><input id="name" type="text" maxlength="8"><input id="color" type="color"></div>
+    <div id="out"><div class="row"><button id="new" class="main" data-t="make"></button></div><p class="note" data-t="or"></p><div class="row"><input id="join" type="text" maxlength="14" autocomplete="off" spellcheck="false"><button id="go" data-t="enter"></button></div></div>
+    <div id="in" hidden style="display:grid;gap:10px"><div id="code"></div><div class="row"><button id="copy" data-t="copy"></button><button id="leave" data-t="leave"></button></div><p class="note" id="wait"></p><div class="row" id="people"></div>
+      <fieldset id="mode"><label><input type="radio" name="m" value="2"><span data-t="m2"></span></label><label><input type="radio" name="m" value="1"><span data-t="m1"></span></label></fieldset>
+      <div class="row"><button id="call" class="main"></button></div><p class="note" id="grow"></p></div>
+    <p class="warn" id="err" role="alert" hidden></p></section>
+  <section><h2 id="bagt"></h2><p class="note" id="bagn"></p><ul id="bag"></ul></section>
+  <section><h2 data-t="set"></h2><label><span data-t="vol"></span><input id="vol" type="range" min="0" max="100"></label>
+    <fieldset><label><input id="babies" type="checkbox"><span data-t="babies"></span></label><label><input id="practice" type="checkbox"><span data-t="practice"></span></label></fieldset><p class="note" data-t="priv"></p><p class="note" id="ver"></p></section>
+</main><script src="../shared/words.js"></script><script src="../shared/potato.js"></script><script src="house.js"></script></body></html>
