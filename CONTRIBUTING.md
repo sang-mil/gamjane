@@ -22,4 +22,4 @@
 
 ## 내놓기
 
-`package.json`의 버전과 `CHANGELOG.md`를 고친 뒤 `v0.2.0` 같은 태그를 올리면, GitHub Actions가 윈도우에서 시험하고 설치 파일을 만들어 릴리스에 붙인다.
+`package.json`의 버전과 `CHANGELOG.md`를 고친 뒤 `v0.2.0` 같은 태그를 올리거나 GitHub의 새 릴리스 화면에서 그 태그로 공개하면, GitHub Actions가 윈도우에서 시험하고 설치 파일을 만들어 릴리스에 붙인다.
